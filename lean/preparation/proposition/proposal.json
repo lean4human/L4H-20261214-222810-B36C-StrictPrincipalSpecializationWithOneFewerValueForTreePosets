@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 2$, let $P$ and $Q$ be posets with exactly $n$ elements each.",
+      "id": "common-size",
+      "lean_fragment": "∀ (n : ℕ) (P Q : PartialOrder (Fin n)),\n    2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "undirected Hasse diagrams",
+      "id": "hasse-covers",
+      "lean_fragment": "let lt := @LT.lt (Fin n) order.toPreorder.toLT\n    SimpleGraph.fromRel fun a b => lt a b ∧ ¬ ∃ c, lt a c ∧ lt c b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose their undirected Hasse diagrams are trees.",
+      "id": "tree-hypotheses",
+      "lean_fragment": "(hasseGraph n P).IsTree →\n    (hasseGraph n Q).IsTree →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "f:R\\to\\{0,\\ldots,k-1\\}\\\\ a<_R b\\,\\Rightarrow\\, f(a)<f(b)\\ \\text{for all }a,b\\in R",
+      "id": "strict-finite-palette",
+      "lean_fragment": "f : Fin n → Fin (n - 1) //\n      (∀ a b, lt a b → f a < f b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S_k(R)=\\sum_{\\substack{f:R\\to\\{0,\\ldots,k-1\\}\\\\ a<_R b\\,\\Rightarrow\\, f(a)<f(b)\\ \\text{for all }a,b\\in R}}q^{\\sum_{r\\in R} f(r)}\\in \\mathbb{Z}[q].",
+      "id": "weighted-coefficients",
+      "lean_fragment": "Nat.card {f : Fin n → Fin (n - 1) //\n      (∀ a b, lt a b → f a < f b) ∧\n      Finset.sum Finset.univ (fun a : Fin n => (f a).val) = degree}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If their strict principal specializations satisfy $S_{n-1}(P)=S_{n-1}(Q)$",
+      "id": "polynomial-equality",
+      "lean_fragment": "(∀ degree : ℕ, coefficient n P degree = coefficient n Q degree) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "then $P$ and $Q$ are isomorphic as posets.",
+      "id": "order-isomorphism",
+      "lean_fragment": "∃ e : Fin n ≃ Fin n, ∀ a b : Fin n,\n      @LE.le (Fin n) P.toPreorder.toLE a b ↔\n        @LE.le (Fin n) Q.toPreorder.toLE (e a) (e b)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e2300ee5e521a05c5df8577effb7426ea0f5c540",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement expresses the conjecture using finite counts, one for each possible sum of values. Equality of those counts is the hypothesis for recovering a bijection that preserves the partial order in both directions.",
+      "credit": "Jean-Christophe Aval, Karimatou Djenabou and Peter R. W. McNamara posed Conjecture 5.3. Loehr and Warrington’s conjecture about principal specializations of the chromatic symmetric function of trees inspired this line of questions.",
+      "motivation": "Principal specialization groups strict partitions by the sum of their values. The authors ask whether these counts still identify a tree poset when there is one fewer available value than elements.",
+      "statement": "For every integer $n\\ge 2$, let $P$ and $Q$ be posets with exactly $n$ elements each. Suppose their undirected Hasse diagrams are trees. If their strict principal specializations satisfy $S_{n-1}(P)=S_{n-1}(Q)$, then $P$ and $Q$ are isomorphic as posets.",
+      "title": "Do strict principal specializations with one fewer value than elements distinguish tree posets?"
+    },
+    "zh": {
+      "contribution": "Lean 命题对每个取值总和分别计算严格保序映射的个数，并以这些计数逐项相等为前提，断言存在双向保持偏序关系的双射。",
+      "credit": "猜想 5.3 由 Jean-Christophe Aval、Karimatou Djenabou 和 Peter R. W. McNamara 提出。这一组问题受到 Loehr 和 Warrington 关于树的染色对称函数主特化猜想的启发。",
+      "motivation": "主特化把严格保序映射按取值总和归类。作者询问，可用取值比元素少一个时，这些计数是否仍能确定树形偏序。",
+      "statement": "对任意整数 $n\\ge 2$，设 $P$ 和 $Q$ 都是恰有 $n$ 个元素的偏序集，且忽略边方向后的 Hasse 图都是树。若二者的严格主特化满足 $S_{n-1}(P)=S_{n-1}(Q)$，则 $P$ 与 $Q$ 作为偏序集同构。",
+      "title": "可用取值比元素少一个时，严格主特化能否区分树形偏序集？"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-222810-B36C-StrictPrincipalSpecializationWithOneFewerValueForTreePosets",
+  "review_scope": {
+    "boundary_cases": "n = 1 时只有一个偏序同构类型。n = 2 时只有二元链符合树条件，单色无法给两个可比点赋不同值，故主特化为零。一般 n 元链也给出零多项式。任意允许映射的取值总和都在 0 与 n(n−2) 之间。",
+    "correspondence": {
+      "conclusion": "存在一个双射，对每对元素既保持又反映非严格偏序关系。这正是猜想中区分树形偏序所要求的同构判别。",
+      "correspondence": "把两个 n 元载体分别重标为 Fin n，保留各自的偏序。Target 使用覆盖关系生成无向图，逐个次数计数取值总和相同的严格划分，并以全系数相等表达多项式相等。原文自然数 n 的普通取值在冻结题面中明确为 n ≥ 2，单点情形由其唯一同构类型处理。https://github.com/lean4human/L4H-20261214-222810-B36C-StrictPrincipalSpecializationWithOneFewerValueForTreePosets/blob/e2300ee5e521a05c5df8577effb7426ea0f5c540/README.md#L3-L17 https://github.com/lean4human/L4H-20261214-222810-B36C-StrictPrincipalSpecializationWithOneFewerValueForTreePosets/blob/e2300ee5e521a05c5df8577effb7426ea0f5c540/lean/targets/proposition/Target.lean#L3-L19",
+      "definitions": "引言以 Hasse 图是树定义树形偏序。§2.2 定义覆盖关系与严格划分，并在式 (3) 后指定全严枚举。§5.3 将阶 k 主特化解释为按取值总和计数、取值范围为 0 至 k−1 的划分。本题 k = n−1。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=3 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=5 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=6 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=19",
+      "hypotheses": "对每个 n ≥ 2，独立任取两个在 n 个点上的偏序，要求两者的无向覆盖图各自为树，且两者阶 n−1 的严格主特化在整数多项式环内相等。",
+      "reviewer": "site-review-4zWMYymeLVe-EJnLEnvhGv19nZbZvbKGd7NaMB6Alcg",
+      "scope": "审查对象为冻结修订 1 的猜想 5.3。§5.3 另列使用阶 n 的猜想 5.2，并在下一页讨论全弱主特化。§5.4 的问题 5.5 比较无向树全部取向的染色拟对称函数多重集。固定实施件提供此题的 Lean 命题，审查通过数学推导与源码静态核对完成。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=19 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=20",
+      "source_statement": "Jean-Christophe Aval、Karimatou Djenabou 与 Peter R. W. McNamara 在《Quasisymmetric functions distinguishing trees》§5.3 猜想 5.3 断言，严格偏序划分枚举函数在 1、q、…、qⁿ⁻² 的主特化可以区分恰有 n 个元素的树形偏序。期刊页 612 对应含封面的 PDF 第 19 页。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=2 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=19"
+    },
+    "dependencies": "Target 导入 Mathlib，使用 PartialOrder 的严格及非严格关系、SimpleGraph.fromRel 与 IsTree、Fin、Nat.card、Finset.univ 的求和及 Equiv。数学对应使用有限偏序的覆盖关系、有限集合重新标号和整数多项式的系数唯一性。",
+    "domains": "n 遍历所有至少为 2 的自然数。P 与 Q 为共用 n 元载体表示的两个独立偏序。色值为 0 至 n−2，次数为自然数，系数为计数并嵌入整数。",
+    "nonvacuity": "每个 n ≥ 2 都可将同一 n 元链在两个载体上独立编号，树条件及系数相等均成立。n ≥ 3 时，一个极小元连接其余互不可比顶点所得星形偏序，可将极小元赋值 0，其余顶点赋值 1，给出非零系数。",
+    "preparer": "site-publication-e2300ee5e521a05c5df8577effb7426ea0f5c540",
+    "reviewer": "site-review-4zWMYymeLVe-EJnLEnvhGv19nZbZvbKGd7NaMB6Alcg",
+    "source_sha256": "ae40f729d6c365cc64ba2ef4e5246fcd8222a6a7560d833a37fbb024f9b6c666",
+    "target_digest": "5ead329a982f7722602bca3f978daa784e533854b16b91db2cb25b05004e00f6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jean-Christophe Aval",
+      "Karimatou Djenabou",
+      "Peter R. W. McNamara"
+    ],
+    "locator": "Conjecture Five dot Three in the principal specialization subsection of Open Problems, on printed page six hundred twelve.\n开放问题一节的主特化小节，猜想五点三，印刷页第六百一十二页。",
+    "path": "README.md",
+    "prior_credit": "Aval, Djenabou and McNamara formulated this conjecture. Their principal specialization conjectures were inspired by Loehr and Warrington's conjecture on the chromatic symmetric function of trees.\n本猜想由 Aval、Djenabou 与 McNamara 提出。他们关于主特化的猜想受到 Loehr 与 Warrington 关于树的染色对称函数的猜想启发。",
+    "revision": "e2300ee5e521a05c5df8577effb7426ea0f5c540",
+    "sha256": "ae40f729d6c365cc64ba2ef4e5246fcd8222a6a7560d833a37fbb024f9b6c666"
+  },
+  "source_digest": "ae40f729d6c365cc64ba2ef4e5246fcd8222a6a7560d833a37fbb024f9b6c666",
+  "sources": {
+    "README.md": {
+      "sha256": "ae40f729d6c365cc64ba2ef4e5246fcd8222a6a7560d833a37fbb024f9b6c666"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let hasseGraph (n : ℕ) (order : PartialOrder (Fin n)) : SimpleGraph (Fin n) :=\n    let lt := @LT.lt (Fin n) order.toPreorder.toLT\n    SimpleGraph.fromRel fun a b => lt a b ∧ ¬ ∃ c, lt a c ∧ lt c b\n  let coefficient (n : ℕ) (order : PartialOrder (Fin n)) (degree : ℕ) : ℕ :=\n    let lt := @LT.lt (Fin n) order.toPreorder.toLT\n    Nat.card {f : Fin n → Fin (n - 1) //\n      (∀ a b, lt a b → f a < f b) ∧\n      Finset.sum Finset.univ (fun a : Fin n => (f a).val) = degree}\n  ∀ (n : ℕ) (P Q : PartialOrder (Fin n)),\n    2 ≤ n →\n    (hasseGraph n P).IsTree →\n    (hasseGraph n Q).IsTree →\n    (∀ degree : ℕ, coefficient n P degree = coefficient n Q degree) →\n    ∃ e : Fin n ≃ Fin n, ∀ a b : Fin n,\n      @LE.le (Fin n) P.toPreorder.toLE a b ↔\n        @LE.le (Fin n) Q.toPreorder.toLE (e a) (e b)\n",
+    "state": "preparing",
+    "target_digest": "5ead329a982f7722602bca3f978daa784e533854b16b91db2cb25b05004e00f6"
+  },
+  "target_id": "proposition"
+}
