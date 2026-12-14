@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n = 2 是最小的正阶 n−1 主特化。n = 1 只有一个同构类型，任意一对单点偏序已同构。n = 0 给不出非空的树。",
+      "clause": "common-size",
+      "conclusion": "搬运保持覆盖关系和任意严格映射的取值总和。若搬运后的偏序有同构，经两边的重标号逆向组合即得到原偏序的同构。",
+      "definitions": "Fin n 的元素是整数值 0 至 n−1。任意 n 元载体都可双射到它，各偏序关系可沿各自双射搬运。",
+      "dependencies": "使用有限载体的基数、等势重标号与自然数下界。",
+      "hypotheses": "搬运 P 与 Q 时可以独立选择双射。两者只共享基数和表示载体。",
+      "nonvacuity": "每个 n ≥ 2 都能用 Fin n 的线性顺序给出 n 元链，反向编号也给出同一抽象偏序。",
+      "quantifiers": "对任意自然数 n 及两个独立的 PartialOrder (Fin n) 作全称量化。共同的 n 固定两者元素数。令 n 满足下界的蕴含涵盖所有至少为 2 的整数。",
+      "scope_and_credit": "README 第 5 行、Target 第 12 至 13 行。恰有 n 元来自 Aval、Djenabou 与 McNamara 的猜想 5.3。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=19",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "三元链恰得到两条相邻覆盖边。最小元与最大元之间有中间元，因而没有直接边。",
+      "clause": "hasse-covers",
+      "conclusion": "无向邻接恰为 a 被 b 覆盖或 b 被 a 覆盖，得到忽略箭头方向的 Hasse 图。",
+      "definitions": "由该偏序的 toLT 取得 a < b，且没有 a < c < b，恰定义 a 被 b 覆盖。SimpleGraph.fromRel 把任一方向的覆盖关系作为无向邻接，并排除自环。",
+      "dependencies": "使用偏序的严格关系和 SimpleGraph.fromRel 对关系的对称化。",
+      "hypotheses": "严格序的反自反性保证任何覆盖边的两端互异。存在中间元素时该方向的覆盖条件失败。",
+      "nonvacuity": "任意至少二元的链都有相邻元素构成覆盖，覆盖关系的对称化给出无向路径。",
+      "quantifiers": "对给定偏序的任意 a、b，覆盖关系询问同一载体中是否存在严格介于两者之间的 c。",
+      "scope_and_credit": "README 第 5 行、Target 第 5 至 6 行。论文 §2.2 在定义 2.3 后明确给出覆盖关系。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=5 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=6",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 2 的底图是单边。三元的二极小元偏序仍是树。四元菱形的覆盖图有环，因此树假设不成立。",
+      "clause": "tree-hypotheses",
+      "conclusion": "量词覆盖论文定义的全部树形偏序。已定根、特定方向与唯一极小元均未进入两个树条件。",
+      "definitions": "IsTree 表达无向简单图连通且无环。顶点为偏序元素，邻接由覆盖生成。",
+      "dependencies": "使用 SimpleGraph.IsTree 及前一条的覆盖图读出。",
+      "hypotheses": "两个覆盖图都须连通且无环。两偏序的树条件分别检验，树形类包含具有多个极小元的偏序。",
+      "nonvacuity": "任意 n ≥ 2 的链的覆盖图是路径。n = 3 时，链和两种叉形偏序都满足树条件。",
+      "quantifiers": "对每个 n 和每对 P、Q，两个 IsTree 条件分别施加于各自的覆盖图。",
+      "scope_and_credit": "README 第 5 行、Target 第 14 至 15 行。引言在猜想 1.2 前给出树形偏序定义，猜想 5.3 沿用。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=3 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=19",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 2 时唯一允许值是 0。二元链的严格比较无法成立。n = 3 的叉形中，互不可比的两端可共享取值。",
+      "clause": "strict-finite-palette",
+      "conclusion": "Target 的候选映射恰好对应所有在主特化后留下的严格划分。互不可比元素可共用值，任意允许值也可未被使用。",
+      "definitions": "在阶 k 特化下，g 的可用正整数取值为 1 至 k。f = g−1 把它们一一对应到 0 至 k−1，保留严格递增。这里 k = n−1，所以最大值为 n−2，正是 Fin (n−1) 的最后一个值。",
+      "dependencies": "使用原偏序的 toLT、Fin 的通常严格序以及从一开始的取值向从零开始的取值的平移。",
+      "hypotheses": "n ≥ 2 保证值域非空。若沿每条覆盖边严格上升，则每个可比对可用有限饱和链和传递性推出严格上升。反向由每条覆盖边本身可比得到。",
+      "nonvacuity": "对一极小元和两极大元的三元叉形，给极小元 0、两极大元都赋 1，得到合法映射。",
+      "quantifiers": "对每个偏序及其每个候选映射，检验所有 a、b。每个可比对只在 a 严格小于 b 时触发严格递增条件。",
+      "scope_and_credit": "README 第 13 至 17 行、Target 第 8 至 10 行。定义 2.3、期刊第 599 页的全严特例以及 §5.3 的值域解释共同固定这一条。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=5 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=6 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=19",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若次数超过 n(n−2)，该纤维为空。若严格值域容不下最长链，则所有纤维均为空，多项式为零。",
+      "clause": "weighted-coefficients",
+      "conclusion": "每个合法映射贡献一次。同度数的项相加，得到自然数计数，其在整数中的像恰为 q^d 的系数。",
+      "definitions": "整数多项式中每个合法 f 的贡献为 q 的 ∑ₐ f(a) 次幂。Finset.univ 枚举每个元素一次，(f a).val 将值读为自然数。Nat.card 计算相应子类型的基数。",
+      "dependencies": "使用 Finset.sum、有限函数集与子类型的基数，以及自然数向整数的标准嵌入。",
+      "hypotheses": "g 的某个取值超过 k 时，该映射的权重含被设为零的变量。其余权重为 ∏ₐ q^(g(a)−1)，与 f 的幂次相同。函数集有限，严格性与次数条件选出有限子集。",
+      "nonvacuity": "三元一极小元的叉形只有一个取值为 0、1、1 的严格映射，其次数为 2，故 q² 的系数为 1。",
+      "quantifiers": "给定 n、一个偏序和任意自然数次数 d，对所有合法 f 中取值总和等于 d 的映射计数。",
+      "scope_and_credit": "README 第 15 行、Target 第 9 至 11 行。式 (3) 给单项式权重，§5.3 把主特化系数明确读为按总和计数。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=6 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=19",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两个零多项式的所有次数都相等。三元叉形与其对偶的特化分别为 q² 和 q，在 q = 1 取值相同而系数表不同。",
+      "clause": "polynomial-equality",
+      "conclusion": "多项式相等蕴含对应整数系数相等，计数嵌入的单射性给出自然数系数相等。反之，全系数相等由系数唯一性给出原多项式相等。",
+      "definitions": "Sₙ₋₁(P) 与 Sₙ₋₁(Q) 在同一个形式变量 q 的整数多项式环中比较。系数表使用自然计数，次数使用同一个索引。",
+      "dependencies": "使用形式多项式的系数唯一性及 ℕ → ℤ 嵌入的单射性。",
+      "hypotheses": "两个特化参数均为 n−1。由取值范围约束，两个系数表在 n(n−2) 以外同时为零。",
+      "nonvacuity": "取 P = Q 可满足前提，或沿任意重标号得到 Q，按该双射搬运严格映射即保留每个次数的计数。",
+      "quantifiers": "在固定 n 与 P、Q 后，对每个自然数 degree 比较两个系数。对 degree 的全称量化整个处在推出同构的前提内。",
+      "scope_and_credit": "README 第 5 行、Target 第 16 行。猜想 5.3 比较同阶严格主特化，§5.3 指定它们属于整数多项式环。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=19",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "二元链交换编号仍有偏序同构。三元两种叉形共享无向路径，却因极小元数不同而无偏序同构，说明结论确实辨别偏序的方向。",
+      "clause": "order-isomorphism",
+      "conclusion": "若双射满足目标中的等价式，它保持并反映偏序，从而保持严格关系和覆盖的方向。反之任意偏序同构在 Fin n 上满足该式。由同构搬运严格映射，会保留每个次数的计数，因此这个不变量具有猜想所用的同构不变性。",
+      "definitions": "Equiv 给出载体双射。以各自 PartialOrder 的 LE 读出的 a ≤ₚ b 与 e(a) ≤ᵩ e(b) 等价，按定义给出偏序同构。",
+      "dependencies": "使用 Equiv、两偏序的 LE，以及偏序同构保持并反映关系的定义。",
+      "hypotheses": "另一个方向的比较由同一双射的逆保持。双射只在给定 P、Q 后取，允许任意重标号。",
+      "nonvacuity": "同一偏序可取恒等双射。任意重标号得到的偏序也可取该重标号双射。",
+      "quantifiers": "在所有前提成立后，存在同一个双射 e，随后对所有 a、b 检验双向关系。",
+      "scope_and_credit": "README 第 5 行、Target 第 17 至 19 行。猜想 5.3 的区分对象为偏序，论文 §2.2 也明确使用偏序同构来比较载体上的偏序结构。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=6 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=19",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f8bdcf449bffea1d06d86091c59ad1513eca40104eab8e34ae2063161634becc",
+  "repository": "lean4human/L4H-20261214-222810-B36C-StrictPrincipalSpecializationWithOneFewerValueForTreePosets",
+  "reviewer_operation": "site-review-4zWMYymeLVe-EJnLEnvhGv19nZbZvbKGd7NaMB6Alcg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "管理详情与冻结回执均为 HTTP 200，review-context.json 与 review-envelope.json 的正文相同。永久题号与已发布修订 1 相符，管理对象为 6b206d7afc3c521eec82b36c，审查状态为 awaiting_review。两个冻结文件的地址均固定在提交 e2300ee5e521a05c5df8577effb7426ea0f5c540。README 第 1、5、9、13 至 17 行的标题、陈述、出处和定义与登记正文、英文翻译及预览一致。冻结 Target、出版实施件的 Target.lean、出版请求及管理登记中的 leanStatement 逐字节相同，包含末尾换行。重算 Target 的 SHA-256 为 5ead329a982f7722602bca3f978daa784e533854b16b91db2cb25b05004e00f6。https://github.com/lean4human/L4H-20261214-222810-B36C-StrictPrincipalSpecializationWithOneFewerValueForTreePosets/blob/e2300ee5e521a05c5df8577effb7426ea0f5c540/README.md#L1-L17 https://github.com/lean4human/L4H-20261214-222810-B36C-StrictPrincipalSpecializationWithOneFewerValueForTreePosets/blob/e2300ee5e521a05c5df8577effb7426ea0f5c540/lean/targets/proposition/Target.lean\n\n期刊 PDF 的 SHA-256 为 61562443afd2f4e1a2f9cc24ade35e06a82609c514df6f8ee7bb9db2f5b12e5c，与两份来源身份记录一致。直接从 PDF 提取的版面文本与随附转写逐字节相同。期刊首页署名三人。猜想 5.3 的原句为 “K̄_P(1, q, q², …, qⁿ⁻²) distinguishes posets with n elements that are trees.”（公式排版已规范化）。最高保留幂为 qⁿ⁻²，对象恰有 n 个元素。引言补足树条件，§2.2 定义全严枚举并给出单项式权重，§5.3 给出主特化的系数解释。将正整数值 g 平移为 f = g−1 后，恰有 n−1 个允许值，权重指数为各 f 值之和。重标号、无向覆盖图、全部严格比较、次数逐项相等及偏序同构逐一对应。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=2 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=3 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=5 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=6 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=19\n\n登记以原始猜想归功三位作者，并按 §5.3 将 Loehr 与 Warrington 的猜想 5.1 记为启发。第 612 页的至多 10 元验证紧跟猜想 5.2。Example 5.4 计算一对对偶例子。猜想 1.2 比较完整严格枚举，猜想 5.2 使用 n 个取值，期刊第 613 页另讨论全弱版本。同篇档案中的 AvalOrientationMultiset.result 对应 §5.4 问题 5.5。随附本题实施件为冻结命题，归功依据期刊与登记，审查结论针对题面和形式化的对应。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=3 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=19 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=20 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=21\n\n接受格式依据 frozen-receipts-0384/remark3Item2/remark3Item2 同目录的 request.json、response.json、after.json 和 disclosure.json。原请求修订为 1，响应为 HTTP 200，随后状态为 submitted、修订为 2，披露回执为 accepted。去除样本的提交披露字段后，将其按键排序并紧凑编码为 UTF-8 JSON，重算 SHA-256 为 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2，与回执的 requestDigest 一致。本证据采用该摘要覆盖的字段结构、双语纯文字 reading、逐字引文与 Lean 片段、同名逐条数学审计，以及 supported 和 matches 枚举。",
+  "source_digest": "ae40f729d6c365cc64ba2ef4e5246fcd8222a6a7560d833a37fbb024f9b6c666",
+  "target_id": "proposition"
+}
