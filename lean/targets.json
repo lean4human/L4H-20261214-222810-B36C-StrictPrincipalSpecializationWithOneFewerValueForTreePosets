@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-222810-B36C-StrictPrincipalSpecializationWithOneFewerValueForTreePosets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "5ead329a982f7722602bca3f978daa784e533854b16b91db2cb25b05004e00f6",
+      "source": {
+        "revision": "e2300ee5e521a05c5df8577effb7426ea0f5c540",
+        "path": "README.md",
+        "sha256": "ae40f729d6c365cc64ba2ef4e5246fcd8222a6a7560d833a37fbb024f9b6c666",
+        "authors": [
+          "Jean-Christophe Aval",
+          "Karimatou Djenabou",
+          "Peter R. W. McNamara"
+        ],
+        "locator": "Conjecture Five dot Three in the principal specialization subsection of Open Problems, on printed page six hundred twelve.\n开放问题一节的主特化小节，猜想五点三，印刷页第六百一十二页。",
+        "prior_credit": "Aval, Djenabou and McNamara formulated this conjecture. Their principal specialization conjectures were inspired by Loehr and Warrington's conjecture on the chromatic symmetric function of trees.\n本猜想由 Aval、Djenabou 与 McNamara 提出。他们关于主特化的猜想受到 Loehr 与 Warrington 关于树的染色对称函数的猜想启发。"
+      },
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 2$, let $P$ and $Q$ be posets with exactly $n$ elements each. Suppose their undirected Hasse diagrams are trees. If their strict principal specializations satisfy $S_{n-1}(P)=S_{n-1}(Q)$, then $P$ and $Q$ are isomorphic as posets.",
+          "title": "Do strict principal specializations with one fewer value than elements distinguish tree posets?",
+          "value": "This asks whether grouping strict partitions by the sum of their values still determines the underlying poset with one fewer available value than elements."
+        },
+        "zh": {
+          "statement": "对任意整数 $n\\ge 2$，设 $P$ 和 $Q$ 都是恰有 $n$ 个元素的偏序集，且忽略边方向后的 Hasse 图都是树。若二者的严格主特化满足 $S_{n-1}(P)=S_{n-1}(Q)$，则 $P$ 与 $Q$ 作为偏序集同构。",
+          "title": "可用取值比元素少一个时，严格主特化能否区分树形偏序集？",
+          "value": "这一猜想检验可用取值比元素少一个时，仅按取值之和计数严格保序映射是否仍能确定树形偏序集。"
+        }
+      }
+    }
+  }
 }
